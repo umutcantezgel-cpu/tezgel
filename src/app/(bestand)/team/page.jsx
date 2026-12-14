@@ -6,6 +6,7 @@
 // Feldraster in Kalk (Text | Telefon und Aufmaß, in der Flucht der Personenfelder) und der Weg zu Karriere als Textlink ·
 // Qualitätsversprechen und Abschluss (geteilte Bausteine). Kein Auftritt, kein großer Moment.
 // Wortlaut, Überschriften, Links und Lesefolge wie im Bestand; Metadaten und Daten unverändert. Serverkomponente.
+import Link from 'next/link';
 import { COMPANY_DATA, team } from '@/config/company';
 import { createMetadata } from '@/lib/metadata';
 import QualityPromise from '@/components/sections/QualityPromise';
@@ -18,7 +19,7 @@ import Knopf from '@/components/kern/Knopf';
 import Leitachse from '@/components/kern/Leitachse';
 import Planblatt, { planfelder } from '@/components/kern/Planblatt';
 import Verlegeplan from '@/components/kern/Verlegeplan';
-import { etikettKlassen } from '@/components/kern/stile';
+import { etikettKlassen, linkKlassen } from '@/components/kern/stile';
 import SeitenDaten from '@/components/seo/SeitenDaten';
 
 const TITEL = 'Unser Team | Fliesenverlegung Tezgel aus Aßlar';
@@ -110,6 +111,14 @@ export default function TeamPage() {
                             </Knopf>
                         </div>
                     </div>
+
+                    {/* pb-1: Fokusrahmen des Links unten innerhalb der spaet-Hülle (content-visibility schneidet am Rand ab) */}
+                    <p className="mt-8 pb-1 text-fs-2 text-tinte-2">
+                        Sie möchten unser Team verstärken?{' '}
+                        <Link href="/karriere" className={`${linkKlassen} whitespace-nowrap`}>
+                            Zu Karriere &amp; Jobs
+                        </Link>
+                    </p>
                 </Abschnitt>
             </Leitachse>
 

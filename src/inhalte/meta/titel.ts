@@ -51,6 +51,7 @@ export const META_TITEL: Readonly<Record<string, string>> = {
   '/fliesen/renovierung': 'Fliesenboden erneuern, auch im bewohnten Haus · Tezgel',
   '/fliesenreparatur': 'Fliesenreparatur, gesprungene Fliese austauschen · Tezgel',
   '/foerderung': 'Förderung fürs barrierefreie Bad, bis zu 4.180 € · Tezgel',
+  '/karriere/ausbildung': 'Ausbildung zum Fliesenleger in Aßlar bei Wetzlar · Tezgel',
   '/kontakt': 'Kontakt per Telefon und WhatsApp | Fliesenverlegung Tezgel',
   '/leistungen': 'Leistungen vom Fliesenleger, von Bad bis Balkon · Tezgel',
   '/leistungen/aussen': 'Fliesen im Außenbereich verlegen | Fliesenverlegung Tezgel',

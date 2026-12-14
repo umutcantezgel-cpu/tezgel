@@ -65,6 +65,8 @@ const STATIC_ROUTES: Array<[path: string, changeFrequency: ChangeFrequency, prio
   ['/unternehmen', 'monthly', 0.7],
   ['/team', 'monthly', 0.6],
   ['/partner', 'monthly', 0.5],
+  ['/karriere', 'monthly', 0.6],
+  ['/karriere/ausbildung', 'monthly', 0.5],
   ['/kontakt', 'monthly', 0.9],
   ['/termin', 'monthly', 0.8],
   ['/preise', 'monthly', 0.8],

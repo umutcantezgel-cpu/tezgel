@@ -132,6 +132,8 @@ export const ANRISSE: Record<string, string> = {
     'Sind Fliesen kalt und die Fugen immer schmutzig? Wir prüfen gängige Vorurteile über Fliesenböden und zeigen, was moderne Beläge wirklich leisten.',
   'gaeste-wc-fliesen':
     'Wie wirkt ein kleiner Raum größer? Wir zeigen passende Fliesengrößen und Fugen fürs Gäste-WC. Dazu erklären wir, wie die [[vorwand|Vorwand]] und das Handwaschbecken sauber gefliest werden.',
+  'fliesenleger-gesucht-geselle-meister':
+    'Fliesenverlegung Tezgel in Aßlar sucht eine Fliesenlegerin oder einen Fliesenleger als Geselle (m/w/d). Hier steht, was Sie erwartet und wie Sie sich melden.',
 };
 
 /** Liste nach Thema (UM-E4-SICHT-FIX M-C8 Nr. 2 und 4): Vorschauzeichnung aus den Plan-Vignetten (statt fast gleicher
@@ -155,13 +157,13 @@ export const ARTIKEL_ZEICHNUNG: Record<string, VignettenName> = {
   'rutschfeste-fliesen-r-klassen': 'aussen',
   'barrierefreier-balkonaustritt': 'untergrund',
   'fliesen-mythen-faktencheck': 'wohnen',
+  'fliesenleger-gesucht-geselle-meister': 'reparatur',
 };
 
 /** Zeichnung eines Beitrags: eigener Eintrag, sonst die seines Themas */
 export const zeichnungFuer = (slug: string, thema: string): VignettenName | undefined => ARTIKEL_ZEICHNUNG[slug] ?? THEMEN_ZEICHNUNG[thema];
 
-/** Die Stellenanzeige steht als letzter Eintrag ihrer Gruppe (Neuigkeiten), nicht zwischen den Ratgebern (Sicht E4, /blog a4, b6).
- *  Seit 14.12.2026 offline (keine offene Stelle, Weiterleitung in next.config.ts); die Sortierung bleibt für die Rückkehr. */
+/** Die Stellenanzeige steht als letzter Eintrag ihrer Gruppe (Neuigkeiten), nicht zwischen den Ratgebern (Sicht E4, /blog a4, b6) */
 export const STELLENANZEIGE = 'fliesenleger-gesucht-geselle-meister';
 
 /** Beiträge serverseitig vorsortiert: nach der Folge der Kategorien (stabil, innerhalb gleich wie in den Daten), die

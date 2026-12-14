@@ -44,6 +44,8 @@ const CORE_ROUTES = [
   '/unternehmen',
   '/team',
   '/partner',
+  '/karriere',
+  '/karriere/ausbildung',
   '/kontakt',
   '/termin',
   '/preise',

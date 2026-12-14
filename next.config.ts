@@ -19,11 +19,6 @@ const nextConfig: NextConfig = {
       // Logo-SVGs mit eingebettetem PNG (je 396 KB, nirgends eingebunden) entfernt; die Adressen führen auf dasselbe Bild als PNG (UM-E3-SVG, E-075)
       { source: '/images/logo/tezgel-logo.svg', destination: '/images/logo/tezgel-logo.png', permanent: true },
       { source: '/images/logo/tezgel-logo-dark.svg', destination: '/images/logo/tezgel-logo-dark.png', permanent: true },
-      // Stellenanzeigen vorübergehend offline (14.12.2026, Auftraggeber: gerade kein Fliesenleger gesucht, Fokus Kundenakquise).
-      // Vorübergehend (307), nicht dauerhaft: zurück durch Rückgängigmachen dieses Commits.
-      { source: '/karriere', destination: '/ueber-uns', permanent: false },
-      { source: '/karriere/ausbildung', destination: '/ueber-uns', permanent: false },
-      { source: '/blog/fliesenleger-gesucht-geselle-meister', destination: '/blog', permanent: false },
     ];
   },
   images: {

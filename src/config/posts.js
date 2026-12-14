@@ -12,6 +12,7 @@ import fliesenFuerAllergiker from "./posts/fliesen-fuer-allergiker";
 import rutschfesteFliesenRKlassen from "./posts/rutschfeste-fliesen-r-klassen";
 import fliesenMythenFaktencheck from "./posts/fliesen-mythen-faktencheck";
 import gaesteWcFliesen from "./posts/gaeste-wc-fliesen";
+import fliesenlegerGesuchtGeselleMeister from "./posts/fliesenleger-gesucht-geselle-meister";
 
 export const posts = [
     handwerkerbonusFliesenarbeiten,
@@ -25,7 +26,8 @@ export const posts = [
     fliesenFuerAllergiker,
     rutschfesteFliesenRKlassen,
     fliesenMythenFaktencheck,
-    gaesteWcFliesen
+    gaesteWcFliesen,
+    fliesenlegerGesuchtGeselleMeister
 ];
 
 export default posts;
