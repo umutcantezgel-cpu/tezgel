@@ -80,7 +80,7 @@ test('Teilen 3: Metadaten nennen das Teilen-Bild der Adresse mit Maßen und Alt-
 });
 
 test('Teilen 4: Blogartikel und Leistungen nutzen echte Fotos, keine Generatorbilder aus /images/bad', () => {
-  assert.equal(posts.length, 13);
+  assert.equal(posts.length, 12); // ohne die Stellenanzeige (offline seit 14.12.2026)
   for (const post of posts) {
     assert.equal(post.image, teilenbildPfad(teilenbildId(`/blog/${post.slug}`)), post.slug);
   }

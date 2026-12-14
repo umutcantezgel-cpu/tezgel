@@ -70,13 +70,16 @@ test('4. Wege: matcher in src/proxy.ts entspricht genau der Liste', () => {
   assert.deepEqual([...literale].sort(), [...erwartet].sort());
 });
 
-test('5. Wege: zwei dauerhafte Weiterleitungen (308) auf bestehende Seiten, zwei auf gleichwertige Logo-Dateien (E-075)', async () => {
+test('5. Wege: zwei dauerhafte Weiterleitungen (308) und drei vorübergehende (307, Stellen offline) auf bestehende Seiten, zwei auf gleichwertige Logo-Dateien (E-075)', async () => {
   const wege = (await nextConfig.redirects()).map(({ source, destination, permanent }) => ({ source, destination, permanent }));
   const seiten = wege.filter((w) => !w.source.startsWith('/images/'));
   const dateien = wege.filter((w) => w.source.startsWith('/images/'));
   assert.deepEqual(seiten, [
     { source: '/bad/budgetkalkulator', destination: '/bad/projekt-check', permanent: true },
     { source: '/blog/barrierefreies-bad-planung-zuschuesse', destination: '/bad/barrierefreies-bad', permanent: true },
+    { source: '/karriere', destination: '/ueber-uns', permanent: false },
+    { source: '/karriere/ausbildung', destination: '/ueber-uns', permanent: false },
+    { source: '/blog/fliesenleger-gesucht-geselle-meister', destination: '/blog', permanent: false },
   ]);
   assert.deepEqual(dateien, [
     { source: '/images/logo/tezgel-logo.svg', destination: '/images/logo/tezgel-logo.png', permanent: true },

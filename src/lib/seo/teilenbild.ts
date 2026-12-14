@@ -64,8 +64,6 @@ const REGELN: ReadonlyArray<readonly [string, TeilenbildId]> = [
   ['/leistungen/untergrund', 'untergrund'],
   ['/schadensanalyse', 'untergrund'],
   ['/fliesen/verlegetechnik', 'untergrund'],
-  ['/karriere', 'untergrund'],
-  ['/blog/fliesenleger-gesucht-geselle-meister', 'untergrund'],
   ['/fliesen', 'boden'],
   ['/fliesen/fugensanierung', 'bad'],
   ['/leistungen/wohnen', 'boden'],

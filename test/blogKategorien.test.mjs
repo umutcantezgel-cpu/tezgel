@@ -29,7 +29,8 @@ test('Blog 4: nach Thema vorsortiert, Stellenanzeige zuletzt', async () => {
   assert.equal(folge.length, posts.length);
   const rang = (p) => categories.findIndex((c) => c.id === p.category);
   for (let i = 1; i < folge.length; i++) assert.ok(rang(folge[i - 1]) <= rang(folge[i]), `${folge[i].slug} nach Thema`);
-  assert.equal(folge.at(-1).slug, STELLENANZEIGE);
+  // die Stellenanzeige ist seit 14.12.2026 offline; steht sie wieder in den Daten, dann zuletzt
+  if (posts.some((p) => p.slug === STELLENANZEIGE)) assert.equal(folge.at(-1).slug, STELLENANZEIGE);
   assert.equal(categories.at(-1).id, 'ratgeber');
   for (const c of categories.filter((c) => c.id !== 'all')) {
     const ohne = (l) => l.filter((p) => p.category === c.id && p.slug !== STELLENANZEIGE).map((p) => p.slug);

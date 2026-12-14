@@ -36,8 +36,6 @@ const STATIC_PATHS = [
   '/unternehmen',
   '/team',
   '/partner',
-  '/karriere',
-  '/karriere/ausbildung',
   '/kontakt',
   '/termin',
   '/preise',

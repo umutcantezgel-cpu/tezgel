@@ -184,8 +184,6 @@ export const footerGruppen = [
             { name: 'Team', path: '/team' },
             { name: 'So arbeiten wir', path: '/unternehmen' },
             { name: 'Unsere Arbeiten', path: '/referenzen' },
-            { name: 'Arbeiten bei uns', path: '/karriere' },
-            { name: 'Ausbildung', path: '/karriere/ausbildung' },
             { name: 'Partner', path: '/partner' },
         ],
     },

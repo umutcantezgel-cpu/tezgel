@@ -18,7 +18,6 @@ export const BEITRAG_MOTIV = {
     'fliesen-fuer-allergiker': 'grossformat',
     'fliesen-mythen-faktencheck': 'fussbodenheizung',
     'fliesen-reinigen-pflegen': 'fugen',
-    'fliesenleger-gesucht-geselle-meister': 'untergrund',
     'gaeste-wc-fliesen': 'bad',
     'rutschfeste-fliesen-r-klassen': 'treppe',
     'schimmel-fliesenfugen-vermeiden': 'wohnen',
