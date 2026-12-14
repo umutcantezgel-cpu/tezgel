@@ -1,19 +1,21 @@
 // Karriere (S-21 im Relaunch-Ablauf, Werkstatt-Planzeile E6-BAU-02, KERN v2): Erzählansicht nach dem Vorbild von
-// /ueber-uns und der Themenfamilie. Einstieg mit Laserachse, Etikett, H1 links bündig, Vorspann und die beiden
-// Bewerbungswege des Bestands als Knöpfe (E-Mail als Hauptknopf, Telefon); rechts das Planblatt „grossformat“ (Plan ohne
-// Bemaßung, interaktiv; das Blatt trägt die rote Achse des Plans – die Verlegetechnik für Großformate ist Inhalt der Seite).
+// /ueber-uns und der Themenfamilie. Einstieg mit Laserachse, Etikett (Status), H1 links bündig und Vorspann; rechts das
+// Planblatt „grossformat“ (Plan ohne Bemaßung, interaktiv; das Blatt trägt die rote Achse des Plans – die Verlegetechnik
+// für Großformate ist Inhalt der Seite).
 // Danach die Leitachse über die Abschnitte, Flächen Fliese und Kalk im Wechsel:
-// 2. Was Sie bei uns erwartet: vier Felder mit Zeichen der eigenen Familie (Fliese) · 3. Stellenangebote als Zeilen an der
-// Fuge – Ort als Mono-Etikett, Titel, Text, rechts „Jetzt bewerben“ als Nebenknopf (Kalk) · 4. Häufige Fragen zur
-// Bewerbung, Kopf seitlich: Frage und Antwort an der Fuge, darunter die drei Wege Telefon, WhatsApp, E-Mail (Fliese).
+// 2. Was Sie bei uns erwartet: vier Felder mit Zeichen der eigenen Familie (Fliese) · 3. Stellen als Zeilen an der Fuge –
+// Ort als Mono-Etikett, Titel, Text, rechts der Status (Kalk) · 4. Häufige Fragen zur Bewerbung, Kopf seitlich: Frage und
+// Antwort an der Fuge, darunter der Weg für Kunden zum Termin vor Ort (Fliese).
 // Danach das Qualitätsversprechen (Kalk).
-// Wortlaut, Links und Lesefolge wie im Bestand; die erste Stelle und die Fragen stehen zugleich als JSON-LD dieser Seite.
+// Stand 14.12.2026: zurzeit keine offenen Stellen (Auftraggeber: Seite bleibt online für die Themenrelevanz, aber niemand soll
+// sich bewerben). Deshalb ohne Bewerbungsknöpfe und ohne JobPosting (Google erlaubt es nur für offene Stellen); jede Stelle
+// trägt „Zurzeit nicht verfügbar“. Die Fragen stehen zugleich als FAQPage dieser Seite. Zurück zu offenen Stellen: diesen
+// Stand per git revert zurücknehmen.
 // Serverkomponente. Kein Auftritt und kein großer Moment; `spaet` auf allen Abschnitten unter dem ersten Bildschirm
 // (keine Sprungziele, keine Formulare). Metadaten bleiben in ./layout.tsx.
 import { COMPANY_DATA } from '@/config/company';
 import Icon from '@/components/icons/Icon';
 import QualityPromise from '@/components/sections/QualityPromise';
-import WhatsAppLogo from '@/components/ui/WhatsAppLogo';
 import Abschnitt from '@/components/kern/Abschnitt';
 import Einstieg from '@/components/kern/Einstieg';
 import { Feld, Feldraster } from '@/components/kern/Feldraster';
@@ -24,9 +26,9 @@ import Planblatt, { planfelder } from '@/components/kern/Planblatt';
 import Verlegeplan from '@/components/kern/Verlegeplan';
 import { etikettKlassen } from '@/components/kern/stile';
 import SeitenDaten from '@/components/seo/SeitenDaten';
-import { buildFaqNode, buildJobPostingNode, SITE_URL } from '@/lib/schema';
+import { buildFaqNode, SITE_URL } from '@/lib/schema';
 
-const { contact, authority, headquarters, business } = COMPANY_DATA;
+const { authority, headquarters, business } = COMPANY_DATA;
 
 // Zeichen der eigenen Familie nach `icons/zuordnung.ts` (Award ohne Entsprechung → haken wie die HWK-Zeile auf /ueber-uns)
 const HIGHLIGHTS = [
@@ -36,7 +38,9 @@ const HIGHLIGHTS = [
     { icon: 'ort', title: 'Regionale Baustellen', desc: `Unsere Projekte liegen in ${headquarters.city}, Wetzlar, Gießen und Mittelhessen – für Großprojekte auch in ganz Hessen.` }
 ];
 
-// The first entry is also the JobPosting data (KARRIERE_STELLE).
+// Status je Stelle: zurzeit keine offene Stelle (14.12.2026)
+const STATUS = 'Zurzeit nicht verfügbar';
+
 const JOBS = [
     {
         title: 'Fliesenleger (m/w/d) – Geselle oder erfahrene Fachkraft',
@@ -52,15 +56,15 @@ const JOBS = [
     {
         title: 'Initiativbewerbung (m/w/d)',
         loc: `${headquarters.city} & Mittelhessen`,
-        desc: 'Sie möchten im Fliesenhandwerk mit anpacken, finden aber keine passende Ausschreibung? Wir freuen uns über Ihre Initiativbewerbung.'
+        desc: 'Zurzeit nehmen wir auch keine Initiativbewerbungen an. Sobald wir wieder jemanden suchen, steht es auf dieser Seite.'
     }
 ];
 
 // The same questions and answers are the FAQPage data of this page.
 const KARRIERE_FAQS = [
     {
-        q: 'Wie läuft der Bewerbungsprozess ab?',
-        a: `Ganz unkompliziert: Rufen Sie uns an unter ${contact.phone}, schreiben Sie per WhatsApp an ${contact.whatsapp} oder senden Sie eine kurze E-Mail an ${contact.email}.`
+        q: 'Kann ich mich zurzeit bewerben?',
+        a: 'Zurzeit nicht. Unser Team ist komplett, und wir haben gerade keine Kapazität für neue Mitarbeiter. Deshalb nehmen wir zurzeit keine Bewerbungen an, auch keine Initiativbewerbungen. Sobald wir wieder jemanden suchen, steht es auf dieser Seite.'
     },
     {
         q: 'Welche Arbeiten erwarten mich?',
@@ -72,56 +76,35 @@ const KARRIERE_FAQS = [
     }
 ];
 
-const applyHref = (title) => `mailto:${contact.email}?subject=${encodeURIComponent(`Bewerbung ${title}`)}`;
-
-// Strukturierte Daten dieser Seite (bisher im layout.tsx): die erste Stelle als JobPosting, die Fragen als FAQPage
-const KARRIERE_STELLE = {
-    // Titel wie die sichtbare Stellenanzeige (E3-SEO-JSONLD)
-    title: 'Fliesenleger (m/w/d) – Geselle oder erfahrene Fachkraft',
-    description:
-        'Verlegung von Fliesen, Platten und Naturstein in Bädern, Wohnbereichen sowie auf Balkonen und Terrassen – von der Untergrundvorbereitung über die DIN-18534-Verbundabdichtung bis zur fugenarmen XXL-Großformatverlegung.'
-};
-
 export default function KarrierePage() {
     return (
         <>
             <SeitenDaten
                 pfad="/karriere"
                 titel="Fliesenleger Jobs bei Wetzlar | Fliesenverlegung Tezgel"
-                beschreibung={`Fliesenleger (m/w/d) gesucht! Jobs bei Fliesenverlegung Tezgel in ${headquarters.city} & Wetzlar: faire Bezahlung, modernes Werkzeug & gutes Team. Jetzt bewerben!`}
+                beschreibung="Jobs als Fliesenleger (m/w/d) in Aßlar bei Wetzlar: So arbeiten wir im Fachbetrieb. Zurzeit ist unser Team komplett, wir nehmen keine Bewerbungen an."
                 brotkrumen={[{ name: 'Start', href: '/' }, { name: 'Jobs als Fliesenleger in Aßlar bei Wetzlar' }]}
                 weitere={[
-                    buildJobPostingNode(KARRIERE_STELLE, `${SITE_URL}/karriere`),
                     buildFaqNode(
                         KARRIERE_FAQS.map((f) => ({ question: f.q, answer: f.a })),
                         `${SITE_URL}/karriere`
                     ),
                 ]}
             />
-            {/* 1. EINSTIEG: Etikett, H1 an der Laserachse, Vorspann, die zwei Bewerbungswege; rechts das Planblatt „grossformat“ */}
+            {/* 1. EINSTIEG: Etikett mit dem Status, H1 an der Laserachse, Vorspann (ohne Bewerbungswege); rechts das Planblatt „grossformat“ */}
             <Einstieg
                 art="erzaehl"
                 etikett={
                     <>
                         <Fugenkreuz className="size-3 shrink-0 text-strich" />
-                        Werde Teil unseres Teams
+                        Zurzeit keine offenen Stellen
                     </>
                 }
                 titel={<>Jobs als Fliesenleger in Aßlar bei Wetzlar</>}
                 vorspann={
                     <p>
-                        Fliesenleger Jobs in Wetzlar &amp; Aßlar gesucht: Verstärken Sie das Team von {COMPANY_DATA.legalName} als Geselle oder erfahrene Fachkraft. Bewerben Sie sich direkt bei Inhaber {COMPANY_DATA.owner.fullName} – ein starkes Team von bis zu 12 Handwerkern im Einsatz in Mittelhessen.
+                        Wie arbeitet man als Fliesenleger im Team von {COMPANY_DATA.legalName} in Wetzlar und Aßlar? Hier steht, was Gesellen, Fachkräfte und Auszubildende bei Inhaber {COMPANY_DATA.owner.fullName} erwartet. Zurzeit ist unser Team komplett: Wir haben keine offenen Stellen und nehmen keine Bewerbungen an.
                     </p>
-                }
-                aktionen={
-                    <>
-                        <Knopf href={applyHref(JOBS[0].title)} iconLinks="mail">
-                            Jetzt per E-Mail bewerben
-                        </Knopf>
-                        <Knopf href={`tel:${contact.phoneLink}`} variante="neben" iconLinks="telefon">
-                            <span className="font-mono font-normal">{contact.phone}</span>
-                        </Knopf>
-                    </>
                 }
                 rand={
                     <Planblatt felder={planfelder('Fliesenleger Jobs', 'grossformat')}>
@@ -153,9 +136,9 @@ export default function KarrierePage() {
                     </Feldraster>
                 </Abschnitt>
 
-                {/* 3. STELLENANGEBOTE: je Stelle eine Zeile an der Fuge – links Ort (Mono), Titel, Text und der Verweis zur
-                    Ausbildung, rechts „Jetzt bewerben“ (Nebenknopf: der Hauptknopf des Bildschirms bleibt im Einstieg) */}
-                <Abschnitt titelId="karriere-stellen-heading" leitachse spaet titel={<>Aktuelle Stellenangebote in {headquarters.city}</>}>
+                {/* 3. STELLEN: je Stelle eine Zeile an der Fuge – links Ort (Mono), Titel, Text und der Verweis zur Ausbildung,
+                    rechts der Status „Zurzeit nicht verfügbar“ statt eines Bewerbungsknopfs */}
+                <Abschnitt titelId="karriere-stellen-heading" leitachse spaet titel={<>Unsere Stellen in {headquarters.city}</>}>
                     <div className="border-t border-tinte">
                         {JOBS.map((job) => (
                             <article
@@ -176,16 +159,15 @@ export default function KarrierePage() {
                                     )}
                                 </div>
                                 <div className="col-span-4 md:col-span-8 lg:col-span-4 lg:justify-self-end">
-                                    <Knopf href={applyHref(job.title)} variante="neben" icon="pfeil-rechts" className="w-full sm:w-auto">
-                                        Jetzt bewerben
-                                    </Knopf>
+                                    <p className={etikettKlassen}>{STATUS}</p>
                                 </div>
                             </article>
                         ))}
                     </div>
                 </Abschnitt>
 
-                {/* 4. HÄUFIGE FRAGEN ZUR BEWERBUNG: Kopf links, rechts Frage und Antwort an der Fuge; darunter die drei Wege */}
+                {/* 4. HÄUFIGE FRAGEN ZUR BEWERBUNG: Kopf links, rechts Frage und Antwort an der Fuge; darunter statt der
+                    Bewerbungswege der Weg für Kunden */}
                 <Abschnitt
                     titelId="karriere-fragen-heading"
                     flaeche="fliese"
@@ -203,16 +185,11 @@ export default function KarrierePage() {
                             </div>
                         ))}
                     </div>
-                    {/* pb-1: der Fokusring der letzten Zeile bleibt innerhalb der spaet-Hülle (content-visibility beschneidet am Rand) */}
-                    <div className="mt-8 flex flex-col gap-3 pb-1 sm:flex-row sm:flex-wrap">
-                        <Knopf href={`tel:${contact.phoneLink}`} variante="neben" iconLinks="telefon">
-                            <span className="font-mono font-normal">{contact.phone}</span>
-                        </Knopf>
-                        <Knopf href={contact.whatsappLink} extern variante="neben" vorne={<WhatsAppLogo className="size-5 shrink-0" />}>
-                            WhatsApp
-                        </Knopf>
-                        <Knopf href={`mailto:${contact.email}`} variante="neben" iconLinks="mail">
-                            {contact.email}
+                    {/* pb-1: der Fokusring des Knopfs bleibt innerhalb der spaet-Hülle (content-visibility beschneidet am Rand) */}
+                    <div className="mt-8 pb-1">
+                        <p className="max-w-mass font-text text-fs-3 text-tinte-2">Sie planen ein neues Bad, neue Böden oder einen Balkon?</p>
+                        <Knopf href="/kontakt" variante="neben" icon="pfeil-rechts" className="mt-4">
+                            Termin vor Ort anfragen
                         </Knopf>
                     </div>
                 </Abschnitt>

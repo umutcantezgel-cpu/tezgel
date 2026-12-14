@@ -114,7 +114,7 @@ export default function TeamPage() {
 
                     {/* pb-1: Fokusrahmen des Links unten innerhalb der spaet-Hülle (content-visibility schneidet am Rand ab) */}
                     <p className="mt-8 pb-1 text-fs-2 text-tinte-2">
-                        Sie möchten unser Team verstärken?{' '}
+                        Zurzeit ist unser Team komplett, offene Stellen haben wir nicht.{' '}
                         <Link href="/karriere" className={`${linkKlassen} whitespace-nowrap`}>
                             Zu Karriere &amp; Jobs
                         </Link>

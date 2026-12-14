@@ -1,16 +1,16 @@
-// Blog-Artikel: Wir suchen einen Fliesenleger (m/w/d) als Geselle
-// Kurze Ankündigung – die vollständige Stellenausschreibung steht auf /karriere.
+// Blog-Artikel: Stelle als Fliesenleger (m/w/d) als Geselle, seit 14.12.2026 zurzeit nicht verfügbar. Der Beitrag bleibt
+// online (Themenrelevanz), nimmt aber keine Bewerbungen an; Adresse unverändert.
 
 import { COMPANY_DATA } from '@/config/company';
 
-const { owner, contact, headquarters, authority, business } = COMPANY_DATA;
+const { owner, headquarters, authority, business } = COMPANY_DATA;
 
 const post = {
     "id": "13",
     "slug": "fliesenleger-gesucht-geselle-meister",
-    "vorspann": "Eine offene Stelle im Fachbetrieb Tezgel in Aßlar.",
-    "title": "Wir suchen einen Fliesenleger (m/w/d) als Geselle",
-    "excerpt": "Fliesenverlegung Tezgel in Aßlar sucht eine Fliesenlegerin oder einen Fliesenleger als Geselle (m/w/d). Hier erfahren Sie kurz, was Sie erwartet und wie Sie sich bei uns melden.",
+    "vorspann": "Stelle zurzeit nicht verfügbar: Unser Team ist komplett.",
+    "title": "Stelle als Fliesenleger (m/w/d): zurzeit nicht verfügbar",
+    "excerpt": "Was Fliesenleger (m/w/d) bei Fliesenverlegung Tezgel in Aßlar erwartet. Die Stelle ist zurzeit nicht verfügbar: Unser Team ist komplett, wir nehmen keine Bewerbungen an.",
     "category": "ratgeber",
     "author": "Fliesenverlegung Tezgel",
     "readTime": "2 Min.",
@@ -23,17 +23,19 @@ const post = {
         "Aßlar",
         "Handwerk"
     ],
-    "content": `Unser Team braucht Verstärkung: Wir suchen eine **Fliesenlegerin oder einen Fliesenleger (m/w/d) als Geselle oder Fachkraft**. Wenn Sie Ihr Handwerk beherrschen und Freude an sauberer, präziser Arbeit haben, freuen wir uns, von Ihnen zu hören.
+    "content": `**Zurzeit nicht verfügbar:** Unser Team ist komplett, und wir haben gerade keine Kapazität für neue Mitarbeiter. Deshalb nehmen wir zurzeit keine Bewerbungen an, auch keine Initiativbewerbungen. Sobald wir wieder jemanden suchen, steht es auf unserer Seite [Karriere](/karriere).
+
+Hier steht trotzdem, wie die Arbeit als Fliesenlegerin oder Fliesenleger (m/w/d) bei uns aussieht.
 
 ## Wer wir sind
 
-Fliesenverlegung Tezgel ist ein Fliesen-, Platten- und Mosaikleger-Fachbetrieb mit Sitz in ${headquarters.city}, eingetragen bei der ${authority.name}. Inhaber ist ${owner.fullName}; den Betrieb gibt es seit ${business.establishmentYear}. Wir sind ein bis zu 12-Mann-Betrieb mit Baustellen in ${headquarters.city}, Wetzlar und Mittelhessen.
+Fliesenverlegung Tezgel ist ein Fliesen-, Platten- und Mosaikleger-Fachbetrieb mit Sitz in ${headquarters.city}, eingetragen bei der ${authority.name}. Inhaber ist ${owner.fullName}; den Betrieb gibt es seit ${business.establishmentYear}. Unsere Baustellen liegen in ${headquarters.city}, Wetzlar und Mittelhessen.
 
-## Wen wir suchen
+## Was wir von Fliesenlegern erwarten
 
-Fliesenleger/in (m/w/d) mit abgeschlossener Ausbildung. Sie arbeiten selbstständig und sorgfältig, gehen respektvoll mit Kunden in bewohnten Häusern um und legen Wert auf ein sauberes Ergebnis.
+Eine abgeschlossene Ausbildung als Fliesenleger/in (m/w/d). Selbstständiges und sorgfältiges Arbeiten, ein respektvoller Umgang mit Kunden in bewohnten Häusern und der Anspruch an ein sauberes Ergebnis.
 
-## Woran Sie mitarbeiten
+## Woran unser Team arbeitet
 
 - Badsanierungen und bodengleiche Duschen, einschließlich Abdichtung nach DIN 18534
 - großformatige Fliesen in Bädern und Wohnbereichen
@@ -42,21 +44,13 @@ Fliesenleger/in (m/w/d) mit abgeschlossener Ausbildung. Sie arbeiten selbststän
 - Balkone und Terrassen
 - Naturstein
 
-## So melden Sie sich
+## Ausbildung
 
-Die ausführliche Stellenbeschreibung und alle Informationen zur Bewerbung finden Sie auf unserer Seite [Karriere](/karriere). Sie können sich auch direkt bei uns melden:
-
-- **Telefon:** [${contact.phone}](tel:${contact.phoneLink})
-- **WhatsApp:** [${contact.whatsapp}](${contact.whatsappLink})
-- **E-Mail:** [${contact.email}](mailto:${contact.email})
-
-Der erste Kontakt ist unkompliziert: Ein Anruf, eine WhatsApp-Nachricht oder eine kurze E-Mail genügt.
-
-Sie möchten das Handwerk erst erlernen? Informationen zur Ausbildung finden Sie unter [Ausbildung zum Fliesenleger](/karriere/ausbildung). Mehr über unseren Betrieb lesen Sie auf der Seite [Über uns](/ueber-uns).
+Auch Ausbildungsplätze vergeben wir zurzeit nicht. Was man in der Ausbildung bei uns lernt, steht unter [Ausbildung zum Fliesenleger](/karriere/ausbildung). Mehr über unseren Betrieb lesen Sie auf der Seite [Über uns](/ueber-uns).
 
 ## Fazit
 
-Sie sind Fliesenleger/in oder Geselle und suchen einen etablierten Fachbetrieb in der Region ${headquarters.city} und Wetzlar? Dann melden Sie sich bei uns – über die [Karriereseite](/karriere) oder über unsere [Kontaktseite](/kontakt).`
+Eine Stelle als Fliesenleger/in ist bei uns zurzeit nicht frei. Sie suchen einen Fliesenleger für Ihr Bad, Ihren Boden oder Ihren Balkon in ${headquarters.city}, Wetzlar oder Mittelhessen? Dann melden Sie sich gern über unsere [Kontaktseite](/kontakt).`
 };
 
 export default post;
