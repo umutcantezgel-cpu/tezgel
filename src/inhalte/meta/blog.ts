@@ -13,5 +13,6 @@ export const META_BLOG: Readonly<Record<string, string>> = {
   '/blog/rutschfeste-fliesen-r-klassen': 'Rutschfeste Fliesen: In der Dusche passt meist R10 oder die Barfußklasse B, außen R10 bis R11. Wir zeigen auch Werte für Bad, Küche, Flur und Treppe.',
   '/blog/fliesen-mythen-faktencheck': 'Sind Fliesen kalt, Fugen immer schmutzig und große Formate nur für große Räume? Wir prüfen fünf Mythen über Fliesen und sagen, was wirklich stimmt.',
   '/blog/gaeste-wc-fliesen': 'Kleine Fliesen fürs kleine Gäste-WC? Oft ist das Gegenteil richtig. Wir zeigen Format, Fugenbild und Fliesenhöhe, dazu Vorwand und Spritzwasserschutz.',
-  '/blog/fliesenleger-gesucht-geselle-meister': 'Was Sie als Fliesenleger (m/w/d) bei uns erwartet und wie Sie sich melden. Die ausführliche Stellenbeschreibung finden Sie auf unserer Karriereseite.',
+  // Stelle zurzeit nicht verfügbar (14.12.2026); der Beitrag bleibt online
+  '/blog/fliesenleger-gesucht-geselle-meister': 'Was Fliesenleger (m/w/d) im Fachbetrieb Tezgel in Aßlar erwartet: Bad, große Fliesen, Treppen, Balkon. Die Stelle ist zurzeit nicht verfügbar.',
 };

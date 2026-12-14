@@ -30,6 +30,7 @@ export const META_TITEL: Readonly<Record<string, string>> = {
   '/beratung': 'Kostenlose Fliesenberatung bei Ihnen vor Ort · Tezgel',
   '/blog': 'Fliesenratgeber zu Bad, Dusche, Pflege und Balkon · Tezgel',
   '/blog/barrierefreier-balkonaustritt': 'Barrierefreier Balkonaustritt, so niedrig geht es · Tezgel',
+  '/blog/fliesenleger-gesucht-geselle-meister': 'Stelle als Fliesenleger: zurzeit nicht verfügbar · Tezgel',
   '/blog/fliesen-reinigen-pflegen': 'Fliesen und Fugen richtig reinigen und pflegen · Tezgel',
   '/blog/gaeste-wc-fliesen': 'Gäste-WC fliesen, so wirkt der kleine Raum größer · Tezgel',
   '/blog/handwerkerbonus-fliesenarbeiten': 'Handwerkerbonus bei Fliesen, was ist absetzbar? · Tezgel',

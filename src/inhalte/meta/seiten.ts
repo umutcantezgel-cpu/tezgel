@@ -15,8 +15,9 @@ export const META_SEITEN: Readonly<Record<string, string>> = {
   '/unternehmen': 'Gegründet 2008 in Aßlar. Seit 2014 liegt unser Schwerpunkt auf großen Fliesen, seit 2019 ist die Abdichtung nach DIN 18534 bei uns Standard.',
   '/team': 'Inhaber Deniz Tezgel und unser Verlegeteam für Fliesen, Platten und Mosaik, mit Schwerpunkt große Fliesen. Beim Termin vor Ort berät er Sie selbst.',
   '/partner': 'Verlegewerkstoffe und Fliesen: Wir arbeiten unter anderem mit Ardex, Sopro, PCI und Marazzi, für Abdichtung, Kleber und Fliesen in Ihrem Zuhause.',
-  '/karriere': 'Jobs als Fliesenleger (m/w/d) in Aßlar bei Wetzlar: Wir suchen Gesellen oder erfahrene Fachkräfte. Bewerben Sie sich per E-Mail, Telefon oder WhatsApp.',
-  '/karriere/ausbildung': 'Ausbildung zum Fliesenleger (m/w/d) im eingetragenen Fachbetrieb in Aßlar: Abdichtung, Fliesen, Naturstein. Bewerben Sie sich per E-Mail oder WhatsApp.',
+  // Stellen zurzeit nicht verfügbar (14.12.2026): Seiten bleiben im Index, die Beschreibung sagt, dass keine Bewerbungen angenommen werden
+  '/karriere': 'Jobs als Fliesenleger (m/w/d) in Aßlar bei Wetzlar: So arbeiten wir im Fachbetrieb. Zurzeit ist unser Team komplett, wir nehmen keine Bewerbungen an.',
+  '/karriere/ausbildung': 'Ausbildung zum Fliesenleger (m/w/d) im eingetragenen Fachbetrieb in Aßlar: Abdichtung, Fliesen, Naturstein. Zurzeit vergeben wir keine Ausbildungsplätze.',
   '/standorte/wetzlar': 'Fliesenleger für Wetzlar mit Lager im Dillfeld: 5,0 von 5 Sternen bei Google, kostenfreier Termin vor Ort. Bad, Böden, Balkon. Sitz im Nachbarort Aßlar.', // SEO-Runde P3: eigene Description der Wetzlar-Seite
   '/preise': 'Was kostet ein Fliesenleger? Preise hängen von Vorarbeiten, Abdichtung und Format ab. Ihr Festpreisangebot folgt dem kostenfreien Termin vor Ort.', // SEO-Runde P2
   '/termin': 'Termin vereinbaren: Wählen Sie im Kalender Wunschtag und Uhrzeit. Deniz Tezgel kommt zu Ihnen, misst aus und berät Sie. Der Termin ist kostenfrei.',

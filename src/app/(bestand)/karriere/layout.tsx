@@ -1,11 +1,8 @@
 import { createMetadata } from '@/lib/metadata';
-import { COMPANY_DATA } from '@/config/company';
-
-const { headquarters } = COMPANY_DATA;
-
 export const metadata = createMetadata({
   title: 'Fliesenleger Jobs bei Wetzlar | Fliesenverlegung Tezgel',
-  description: `Fliesenleger (m/w/d) gesucht! Jobs bei Fliesenverlegung Tezgel in ${headquarters.city} & Wetzlar: faire Bezahlung, modernes Werkzeug & gutes Team. Jetzt bewerben!`,
+  // zurzeit keine offenen Stellen (14.12.2026); maßgeblich ist der Eintrag in src/inhalte/meta/seiten.ts
+  description: 'Jobs als Fliesenleger (m/w/d) in Aßlar bei Wetzlar: So arbeiten wir im Fachbetrieb. Zurzeit ist unser Team komplett, wir nehmen keine Bewerbungen an.',
   path: '/karriere',
 });
 
