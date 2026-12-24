@@ -1,9 +1,4 @@
 {
   "framework": "nextjs",
-  "git": {
-    "deploymentEnabled": {
-      "claude/tezgel-website-redesign-iqxt8z": false,
-      "seo/lokal": false
-    }
-  }
+  "git": { "deploymentEnabled": false }
 }
