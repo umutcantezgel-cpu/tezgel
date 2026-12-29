@@ -24,7 +24,7 @@ Nach jedem neuen Commit gilt eine neue `SHA`: Schritt 6 und Schritt 7 dann erneu
 
 ## Schritt 0 · Laufzeit (Node-LTS, UM-E2-U01)
 
-Das Projekt läuft auf Node 24.x (aktuelle LTS, `.nvmrc`, `engines` in `package.json`) mit npm 11.19.1 (`packageManager`). Der Container bringt Node 22 mit; die LTS kommt deshalb ins Scratchpad:
+Das Projekt läuft seit dem 29.12.2026 auf Node 26.x (`.nvmrc`, `engines` in `package.json`) mit npm 11.19.1 (`packageManager`). Der Container bringt Node 22 mit; die LTS kommt deshalb ins Scratchpad:
 
     mkdir -p "$SCRATCH/node-lts" && cd "$SCRATCH/node-lts"
     curl -fsSLO https://nodejs.org/dist/v24.22.1/node-v24.22.1-linux-x64.tar.xz
